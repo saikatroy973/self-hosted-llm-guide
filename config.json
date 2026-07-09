@@ -1,0 +1,22 @@
+{
+  "server": {
+    "host": "127.0.0.1",
+    "port": 1337
+  },
+  "model": {
+    "name": "GLM-5.2",
+    "path": "models/glm-5.2/UD-IQ1_S/GLM-5.2-UD-IQ1_S-00001-of-00006.gguf",
+    "context_size": 8000,
+    "chat_template": "gemma"
+  },
+  "quantization": {
+    "level": "IQ1_S",
+    "bits": 1,
+    "description": "1-bit quantized for minimal storage"
+  },
+  "hardware": {
+    "recommended_ram": "32GB",
+    "recommended_storage": "100GB",
+    "cpu_cores": "8+"
+  }
+}

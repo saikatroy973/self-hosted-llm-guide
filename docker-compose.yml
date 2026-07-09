@@ -1,0 +1,42 @@
+# Docker Compose for Self-Hosted LLM Guide
+# Easy deployment of GLM 5.2 with llama.cpp
+
+version: '3.8'
+
+services:
+  llm-server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: glm-5.2-server
+    ports:
+      - "1337:1337"
+    volumes:
+      - ./models:/models
+    command: >
+      llama-server
+      -m /models/glm-5.2/UD-IQ1_S/GLM-5.2-UD-IQ1_S-00001-of-00006.gguf
+      -c 8000
+      --chat-template gemma
+      --host 0.0.0.0
+      --port 1337
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 32G
+        reservations:
+          memory: 16G
+
+  client:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: glm-5.2-client
+    depends_on:
+      - llm-server
+    volumes:
+      - ./client.py:/app/client.py
+    command: python3 client.py http://llm-server:1337/v1
+    profiles:
+      - interactive
