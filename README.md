@@ -1,4 +1,4 @@
-# Self-Hosted GitHub Local LLM
+# Self-Hosted Local LLM
 
 A comprehensive guide to hosting open-weight large language models (LLMs) on your own hardware using llama.cpp, with full privacy and control.
 
