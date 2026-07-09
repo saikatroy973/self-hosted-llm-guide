@@ -1,4 +1,4 @@
-# Self-Hosted LLM Guide: Host GLM 5.2 on Your Own Hardware
+# Self-Hosted GitHub Local LLM
 
 A comprehensive guide to hosting open-weight large language models (LLMs) on your own hardware using llama.cpp, with full privacy and control.
 
